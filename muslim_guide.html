@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muslim Guide in Osaka - Torimuslim</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', 'Segoe UI', 'Roboto', serif;
+            background-color: #fef9e8;
+            color: #2c3e2f;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fffef7;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05), 0 5px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            padding: 40px 48px;
+            border: 1px solid #e8dccc;
+        }
+
+        /* Ornamen islami lembut */
+        .page::before {
+            content: "﴿";
+            font-size: 180px;
+            font-family: serif;
+            color: #e0d5b0;
+            position: absolute;
+            bottom: -40px;
+            left: -30px;
+            opacity: 0.3;
+            pointer-events: none;
+            transform: rotate(15deg);
+        }
+
+        .page::after {
+            content: "﴾";
+            font-size: 180px;
+            font-family: serif;
+            color: #e0d5b0;
+            position: absolute;
+            top: -20px;
+            right: -30px;
+            opacity: 0.3;
+            pointer-events: none;
+            transform: rotate(-10deg);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            border-bottom: 2px solid #dacba4;
+            padding-bottom: 20px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            letter-spacing: 2px;
+            color: #8b6b3c;
+            font-family: 'Palatino', 'Georgia', serif;
+            font-weight: 500;
+            text-shadow: 1px 1px 0 rgba(139, 107, 60, 0.1);
+        }
+
+        .header h1 span {
+            font-size: 24px;
+            display: inline-block;
+            font-style: italic;
+            color: #b28b5e;
+        }
+
+        .byline {
+            font-size: 18px;
+            color: #b48c48;
+            font-style: italic;
+            margin-top: 8px;
+            font-family: 'Georgia', serif;
+        }
+
+        .ornament {
+            text-align: center;
+            font-size: 20px;
+            color: #d4bf84;
+            margin: 16px 0;
+            letter-spacing: 8px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 6px solid #c6aa6f;
+            color: #7a5a3a;
+            font-family: 'Palatino', 'Georgia', serif;
+            font-weight: 500;
+        }
+
+        h3 {
+            font-size: 22px;
+            margin: 24px 0 12px 0;
+            color: #8b6b42;
+            font-family: 'Palatino', 'Georgia', serif;
+            font-weight: 500;
+        }
+
+        .highlight-box {
+            background: #faf5e6;
+            padding: 20px 28px;
+            border-radius: 20px;
+            margin: 24px 0;
+            border-left: 8px solid #c6aa6f;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .highlight-box p {
+            margin-bottom: 8px;
+        }
+
+        mark {
+            background-color: #f7efdb;
+            color: #5d4a2e;
+            padding: 0 4px;
+            border-radius: 6px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 20px;
+            background: #fefcf5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #e9e0cd;
+            color: #5c4326;
+            padding: 14px 12px;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #ddd0b0;
+        }
+
+        td {
+            padding: 12px 12px;
+            border: 1px solid #e2d6bd;
+            vertical-align: top;
+            background-color: #fffefa;
+        }
+
+        .note {
+            background-color: #fdf8ed;
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin: 16px 0;
+            font-size: 0.9rem;
+            color: #6a5a3a;
+            border: 1px solid #e9debc;
+        }
+
+        a {
+            color: #a57c3c;
+            text-decoration: none;
+            border-bottom: 1px dotted #cfbc8c;
+        }
+
+        a:hover {
+            color: #7d5d32;
+            border-bottom: 1px solid #7d5d32;
+        }
+
+        /* Placeholder untuk gambar */
+        .image-placeholder {
+            text-align: center;
+            margin: 20px 0;
+            background: #faf5ea;
+            border-radius: 24px;
+            padding: 30px 20px;
+            border: 2px dashed #d4bf8c;
+            transition: all 0.2s ease;
+        }
+
+        .image-placeholder p {
+            color: #b49b67;
+            font-size: 14px;
+            margin: 8px 0;
+            font-style: italic;
+        }
+
+        .image-placeholder .placeholder-icon {
+            font-size: 48px;
+            color: #c6aa6f;
+            margin-bottom: 12px;
+        }
+
+        .image-placeholder.small {
+            padding: 20px;
+            display: inline-block;
+            width: auto;
+            min-width: 180px;
+        }
+
+        .qr-wrapper {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .map-wrapper {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #b49b67;
+            border-top: 1px solid #e5d9c1;
+            padding-top: 24px;
+            font-style: italic;
+        }
+
+        ul, ol {
+            margin-left: 28px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .decor-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e2d3b0, #c2aa70, #e2d3b0, transparent);
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        @media (max-width: 700px) {
+            .page {
+                padding: 24px 20px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            .header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="header">
+        <h1>Muslim Guide <span>in Osaka</span></h1>
+        <div class="byline">By Torimuslim</div>
+        <div class="ornament">✻ ✿ ✻</div>
+    </div>
+
+    <!-- PREFACE (KONTEN ASLI) -->
+    <div class="highlight-box">
+        <p><strong>Preface / Kata Pengantar</strong></p>
+        <p><em>Bismillah...</em></p>
+        <p>Panduan singkat ini dibuat untuk memudahkan Muslim, terutama yang baru datang ke Jepang, untuk mengenal/mengidentifikasi makanan halal dan haram di Jepang dan juga informasi tentang beberapa masjid yang ada di Osaka dan sekitarnya.</p>
+        <p>Di Indonesia, mungkin kita terbiasa mengonsumsi semuanya yang hampir serba halal. Ayam, daging sapi, dll. yang kita konsumsi di tempat makan atau bahan mentah yang kita beli sendiri, sangat jarang kita memerhatikan kehalalannya selama di Indonesia, karena kita sudah terbiasa semuanya serba halal.</p>
+        <p>Namun ketika kita sampai di Jepang, mindset seperti itu tidak lagi bisa dipakai karena makanan halal adalah minoritas dan kita perlu untuk mengecek, memeriksa dan memastikan bahwa bahan yang kita konsumi adalah bahan yang halal.</p>
+        <p>Perintah agama Islam untuk mengonsumsi yang halal dan penjelasan tentang beberapa makanan halal/haram disebutkan di beberapa ayat di dalam Al-Qur'an, salah satu diantaranya ada di ayat berikut.</p>
+        <p><mark>"Sesungguhnya Dia hanya mengharamkan atasmu bangkai, darah, daging babi, dan <strong>(daging) hewan yang disembelih dengan (menyebut nama) selain Allah</strong>. Akan tetapi, siapa yang terpaksa (memakannya), bukan karena menginginkannya dan tidak (pula) melampaui batas, maka tidak ada dosa baginya. Sesungguhnya Allah Maha Pengampun lagi Maha Penyayang."</mark> (Al-Baqarah ayat 173)</p>
+        <p><mark>Mungkin kita sudah paham bahwa daging babi itu haram. Namun, banyak yang belum memahami bahwa daging ayam, daging sapi dan daging-daging lain yang umumnya halal bisa menjadi haram karena proses penyembelihannya yang tidak sesuai syariat Islam. Maka, aturan umum di Jepang adalah jika kita menemukan produk dari ayam atau sapi (bahan mentah maupun yang disajikan di restoran) yang <strong>TIDAK</strong> berlabel halal atau tidak ada konfirmasi dari penjualnya bahwa produknya halal, maka bisa dipastikan bahwa produk atau makanan tersebut tidak aman dikonsumsi oleh seorang Muslim. Semoga Allah senantiasa mengilhamkan kita ilmu dan pemahaman untuk terhindar dari segala sesuatu yang Allah haramkan. Aamiin.</mark></p>
+        <p><em>Wallahu a'lam bishawab</em></p>
+    </div>
+
+    <!-- 1. LIST BAHAN HARAM DAN SYUBHAT -->
+    <h2>1. List Bahan Haram dan Syubhat</h2>
+    <p>Salah satu ikhtiar yang bisa kita lakukan untuk menghindari makanan haram masuk ke perut kita adalah dengan mengenal kanji-kanji haram yang ada di dalam produk makanan. Dengan menghafal kanji-kanji haram dan syubhat kita bisa melakukan screening secara mandiri ketika kita ingin membeli suatu produk di Jepang. Berikut kami tampilkan list bahan-bahan haram dan syubhat yang umum dijumpai.</p>
+    
+    <div class="table-wrapper">
+         <table>
+            <thead>
+                 <tr><th>Daftar Kandungan Haram</th><th>Daftar Kandungan Syubhat</th></tr>
+            </thead>
+            <tbody>
+                 <tr><td>豚肉/ポーク (daging babi)</td><td rowspan="4">乳化剤 (pengemulsi), kecuali jika ada keterangan (大豆由来 atau植物由来)</td></tr>
+                 <tr><td>ベーコン (babi asap)</td></tr>
+                 <tr><td>ハム (babi asap)</td></tr>
+                 <tr><td>ラード (lemak babi)</td></tr>
+                 <tr><td>牛肉/ビーフ (daging sapi)</td><td rowspan="5">ショートニング (shortening)</td></tr>
+                 <tr><td>鶏肉/チキン (daging ayam)</td></tr>
+                 <tr><td>酒 (sake/arak)</td></tr>
+                 <tr><td>ゼラチン (gelatin)</td></tr>
+                 <tr><td>みりん (mirin)</td></tr>
+                 <tr><td>ワイン (wine)</td><td></td></tr>
+                 <tr><td>ビール (bir)</td><td></td></tr>
+            </tbody>
+         </table>
+    </div>
+
+    <div class="note">
+        <strong>Note 1:</strong> Terkait mirin, ada sebagian pendapat yang membolehkan dengan dalih bahwa mirin di zaman sekarang sudah tidak digunakan untuk mabuk, namun hanya sebagai bumbu masakan. Namun, dari fatwa MUI sendiri, mirin masih berstatus haram. Penulis pribadi masih menghindari kandungan mirin pada suatu produk. Keputusan akhir dikembalikan ke pribadi masing-masing.<br><br>
+        <strong>Note 2:</strong> Terkait bahan syubhat, penulis pribadi menghindari produk yang mengandung bahan syubhat diatas untuk menjaga sifat wara', namun keputusan akhir dikembalikan ke pribadi masing-masing.
+    </div>
+
+    <!-- 2. HALAL RESTORAN -->
+    <h2>2. Halal Restoran di Jepang</h2>
+    <p>List restoran-restoran halal dan Muslim-friendly yang ada di Jepang bisa kalian liat di link berikut. Dibuat oleh orang Indonesia untuk memudahkan muslim di Jepang mengetahui lokasi-lokasi restoran halal. Silahkan save di google map kalian yaa:</p>
+    <p><a href="https://maps.app.goo.gl/TNuhnD6puxhSp8Yt9?g_st=ac" target="_blank">https://maps.app.goo.gl/TNuhnD6puxhSp8Yt9?g_st=ac</a></p>
+    
+   
+
+    <!-- 3. TOKO SUPERMARKET -->
+    <h2>3. Toko/Supermarket untuk mendapatkan produk halal</h2>
+    <p>Semakin hari, produk halal di Jepang sudah tidak terlalu sulit untuk ditemukan. Terdapat satu supermarket (cabangnya ada banyak) yang menjual produk jepang dan international. Supermarket ini bukan supermarket khusus produk halal namun menjual beberapa produk ayam dan snack yang halal. Namanya adalah Gyoumu Supa (業務スーパー). Supermarket ini memiliki cabang hampir di seluruh Jepang. Produk halal yang bisa ditemukan disini diantaranya:</p>
+    <ul>
+        <li>Ayam halal (leg boneless dan chicken whole)</li>
+        <li>Karage ayam halal (berhalal label dari Thailand)</li>
+        <li>Snack-snack berlabel halal (biasanya dipajang di satu rak yang sama, tinggal dicek ada atau tidaknya logo halal di kemasan)</li>
+    </ul>
+    <p>Lokasinya yang paling dekat adalah di samping Torishima persis. Cabang-cabang lainnya bisa di search di google map.</p>
+    
+   
+    
+    <p>Untuk mendapatkan produk daging sapi, daging kambing, bumbu-bumbu Indonesa/halal dll, kalian harus membelinya di masjid atau toko halal. Di beberapa masjid memiliki toko yang menjual produk halal lengkap. Akan dijelaskan di bagian selanjutnya.</p>
+    
+    <!-- 4. MASJID -->
+    <h2>4. Masjid di Osaka dan sekitarnya.</h2>
+    <p>Sebenarnya masjid atau prayer room cukup mudah ditemukan di google maps. Kalian cukup ketik prayer room atau masjid maka akan keluar beberapa tempat prayer room/masjid di Osaka.</p>
+    <p>Masjid dan prayer room memang tidak terlalu banyak di Jepang, terutama di daerah yang bukan pusat kota. Berikut list masjid di Osaka dan keterangannya.</p>
+    
+    <h3>1) Masjid Ibaraki Osaka</h3>
+    <p>Ini adalah masjid yang paling dekat dari Torishima, sekitar 30 menit jika bersepeda namun jika menggunakan kereta+monorail bisa sekitar 1 jam (aksesnya kurang efisien jika naik umum). Masjid ini dekat dengan Osaka University, jamaah dan pengurusnya terdiri dari mahasiswa dan pekerja. Masjid ini satu-satunya masjid yang pengurusnya multinasional terdiri dari komunitas Asia Selatan (India, Bangladesh, Pakistan), komunitas Asia Tenggara (Indonesia, Malaysia), komunitas Arab (Mesir, dll.) dan komunitas lainnya (Jepang, Afrika, Uyghur, dll.). Kepengurusan berganti tiap 2 tahun sekali. Imam Masjidnya bernama Syeikh Mohsen (alumni doktoral dari Al-Azhar University, Mesir). Setiap Sabtu malam di masjid ini ada acara Saturday Program (kajian dari ba'da maghrib sampai Isya lalu dilanjutkan acara makan-makan gratis).</p>
+    
+    <h3>2) Masjid Istiqlal Osaka (MIO)</h3>
+    <p>Ini adalah satu-satunya masjid di Osaka yang kepengurusannya full orang Indonesia. Terletak dekat dengan pusat kota dan terdapat toko halal juga di dalamnya. Ada kegiatan TPA juga untuk anak-anak setiap Sabtu siang-sore di masjid ini. Masjid ini buka 24 jam. Jamaah laki di lantai 3 dan Jamaah perempuan di lt 2. Hampir setiap bulannya ada orang Jepang yang convert menjadi muslim di masjid ini.</p>
+    
+    <h3>3) Osaka Masjid (Masjid Chibune)</h3>
+    <p>Masjid ini terletak di Osaka bagian barat. Ini adalah Masjid yang diurus oleh orang Pakistan. Di lantai 1 terdapat toko halal yang lumayan lengkap dan juga tempat wudhu. Lantai 2 diperuntukkan untuk jamaah laki-laki. Jalur masuk ke dalam masjidnya berbeda untuk laki-laki dan perempuan. Di depan dan sekitar masjid ini juga banyak restoran-restoran halal. Umumnya restoran Pakistan atau sejenis yang menyediakan menu nasi biryani, curry, roti naan dll.</p>
+    
+    <h3>4) Osaka Islamic Center (Osaka Grand Masjid)</h3>
+    <p>Masjid ini terletak tidak jauh dari Masjid Chibune, namun akses menggunakan kendaraan umum ke masjid ini agak sulit (lumayan jauh dari stasiun). Beberapa event Indonesia (kajian Uzt dari Indonesia) kadang diadakan di masjid ini. Masjid ini masih hampir 1 kepengurusan dengan Masjid Chibune.</p>
+    
+    <h3>5) Japan Dakwah Center (JDC)</h3>
+    <p>Masjid ini terletak di Osaka bagian selatan. Masjid ini dikelola oleh orang Malaysia. Di lantai 1 masjid ini juga terdapat restoran halal dengan menu khas Malaysia seperti nasi lemak dll. Fokus masjid ini adalah dakwah kepada orang-orang Jepang. Maka di masjid ini banyak event yang target atau pesertanya adalah orang-orang Jepang.</p>
+    
+    <h3>6) Untuk daerah di luar Osaka, kami hanya menyebutkan nama masjidnya saja ya.</h3>
+    <p><strong>Daerah Kyoto:</strong> Kyoto Central Masjid (KCM) dan Kyoto Islamic Cultural Center. <strong>Daerah Nara:</strong> Nara Masjid Jan Academy. <strong>Daerah Kobe:</strong> Masjid Kobe dan Hyogo Masjid Jan Academy.</p>
+    
+    <!-- PRAYER ROOM -->
+    <h2>4. Prayer room di Osaka</h2>
+    <p>Ketika kita kesulitan menemukan masjid terdekat, jangan khawatir, di Osaka tersebar beberapa prayer room agar kita bisa tetap nyaman dan aman melaksanakan solat walaupun tidak menemukan masjid. Berikut daftar prayer room yang ada di wilayah Osaka.</p>
+    
+    <h3>1) Osaka Station prayer room</h3>
+    <p>Lokasi: <a href="https://maps.app.goo.gl/KKHRdwqUNfDLfXqV9" target="_blank">https://maps.app.goo.gl/KKHRdwqUNfDLfXqV9</a><br>Prayer room ini terletak tidak terlalu jauh dari JR station. Terletak di <strong>South Gate Plaza (lantai 1, South Gate Building)</strong>. Namun sebelum menggunakan prayer room ini, kalian perlu untuk izin/reservasi terlebih dahulu ke bagian Information center yang terletak di dekat exit gate JR Osaka station lantai 3. Ruangannya tidak terlalu besar. Untuk laki-laki hanya cukup untuk 3-4 orang, begitu juga untuk yang bagian perempuan.</p>
+    
+    <h3>2) Prayer room di Umekita Park</h3>
+    <p>Lokasi: <a href="https://maps.app.goo.gl/v8mnFrNWvQCiaU417" target="_blank">https://maps.app.goo.gl/v8mnFrNWvQCiaU417</a><br>Masih berada di sekitaran Umeda, Prayer room ini terletak di Grand Green Osaka South Building, terletak di basement 1F di area tempat-tempat makan. Untuk menggunakan prayer room ini cukup mudah, di depan pintu prayer room terpasang intercom, tinggal tekan tombol di intercom nanti saat ada respon dari petugas kita tinggal menjawab, "I want to use prayer room" atau dalam bahasa Jepang "Oinori heya o tsukaitai desu"</p>
+    
+    <h3>3) Prayer room di Hankyu Department Store Umeda</h3>
+    <p>Lokasi: <a href="https://maps.app.goo.gl/7PRKFGxNCrDBnu199" target="_blank">https://maps.app.goo.gl/7PRKFGxNCrDBnu199</a><br>Masih di sekitaran Umeda juga ada 1 lagi prayer room yang baru-baru ini dibuka (2025 akhir). Terletak di Hankyu Department Store Umeda lantai 8. Lebih detailnya terletak di dekat toko handuk bernama Hippopotamus. (lihat review di google map untuk penjelasan lebih detail mengenai akses ke tempat ini)</p>
+    
+    <h3>4) Prayer room in Daimaru Namba</h3>
+    <p>Lokasi: <a href="https://maps.app.goo.gl/aat6EJs3YyKJH7zY7" target="_blank">https://maps.app.goo.gl/aat6EJs3YyKJH7zY7</a><br>Prayer room ini terletak di area shopping street di Namba, berada di Daimaru South building lantai 7. Untuk menggunakan tempat ini tidak perlu reservasi, bisa langsung pakai. Namun di prayer room ini tidak disediakan tempat wudhu hanya ada toilet. Jadi usahakan wudhu dirumah. Jika terpaksa harus wudu di toilet pastikan tidak bicik/air berceceran di wastafel.</p>
+    
+    <h3>5) Prayer room at Namba city</h3>
+    <p>Lokasi: <a href="https://maps.app.goo.gl/crTjcpcdJ2xA1uGv9" target="_blank">https://maps.app.goo.gl/crTjcpcdJ2xA1uGv9</a><br>Prayer room ini terletak di Namba, berada di B1 di dalam dapartement store. Namun kita perlu menuju information center at B2 terlebih dahulu untuk mendapatkan pass code dan mengisi simpel formulir. Information center terletak di depan abc mart.</p>
+    
+    <div class="decor-line"></div>
+    <div class="footer-note">
+        Semoga bermanfaat dan dimudahkan dalam mencari rezeki yang halal serta khusyuk dalam beribadah di Osaka. <br> ✦ Barakallahu fikum ✦
+    </div>
+</div>
+</body>
+</html>
